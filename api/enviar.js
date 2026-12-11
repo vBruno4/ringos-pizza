@@ -3,6 +3,7 @@
 //   DISCORD_BOT_TOKEN   (obrigatória) token do seu bot — pode ser escrita em minúsculas: discord_bot_token
 //   PEDIDOS_CHANNEL_ID  (opcional)    padrão: 1566175654242680982
 //   CONTRATOS_CHANNEL_ID (opcional)   padrão: 1566177160387887184
+//   FEEDBACK_CHANNEL_ID (opcional)    padrão: 1569505883115753644
 
 // Aceita o nome em maiúsculas ou minúsculas (o painel do Vercel pode só aceitar minúsculas).
 const env = (nome) => process.env[nome] || process.env[nome.toLowerCase()];
@@ -10,6 +11,7 @@ const env = (nome) => process.env[nome] || process.env[nome.toLowerCase()];
 const CANAIS = {
   pedido: env('PEDIDOS_CHANNEL_ID') || '1566175654242680982',
   candidatura: env('CONTRATOS_CHANNEL_ID') || '1566177160387887184',
+  feedback: env('FEEDBACK_CHANNEL_ID') || '1569505883115753644',
 };
 
 // Mantenha igual ao cardápio do site (nome exato e preço).
@@ -135,6 +137,27 @@ function montaCandidatura(b) {
   };
 }
 
+function montaFeedback(b) {
+  const nota = Number(b.nota);
+  const msg = limpa(b.msg, 600);
+  if (!Number.isInteger(nota) || nota < 1 || nota > 5) return { erro: 'nota' };
+  if (msg.length < 5) return { erro: 'mensagem' };
+  const nome = limpa(b.nome, 40) || 'An\u00f4nimo';
+  return {
+    embed: {
+      title: 'Novo feedback',
+      color: 0x3d3dff,
+      fields: [
+        campo('Nota', '\u2605'.repeat(nota) + '\u2606'.repeat(5 - nota) + `  (${nota}/5)`, true),
+        campo('Cliente', nome, true),
+        campo('Mensagem', msg),
+      ],
+      footer: { text: 'Feedback enviado pelo site' },
+      timestamp: new Date().toISOString(),
+    },
+  };
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
@@ -150,10 +173,10 @@ module.exports = async (req, res) => {
   // Campo-armadilha: robôs preenchem, pessoas não. Finge sucesso e descarta.
   if (b.hp) return res.status(200).json({ ok: true });
 
-  const tipo = b.tipo === 'pedido' || b.tipo === 'candidatura' ? b.tipo : null;
+  const tipo = ['pedido', 'candidatura', 'feedback'].includes(b.tipo) ? b.tipo : null;
   if (!tipo) return res.status(400).json({ ok: false });
 
-  const r = tipo === 'pedido' ? montaPedido(b) : montaCandidatura(b);
+  const r = tipo === 'pedido' ? montaPedido(b) : tipo === 'feedback' ? montaFeedback(b) : montaCandidatura(b);
   if (r.erro) return res.status(400).json({ ok: false, erro: r.erro });
 
   try {

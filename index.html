@@ -151,6 +151,15 @@ h3.t{font:1.9rem var(--f-t);letter-spacing:2px;margin:34px 0 14px}
 .cr h3.t{font-size:1.4rem;margin:10px 0 8px}
 .cr .opcoes{display:flex;gap:20px;flex-wrap:wrap;margin:4px 0 10px}
 .cr .opcoes label{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--creme);font-size:1rem}
+.status{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:8px;background:var(--painel);border:1px solid var(--linha);padding:8px 14px;font:600 .72rem var(--f-c);letter-spacing:1.5px;text-transform:uppercase;color:var(--suave);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.status[hidden]{display:none}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--vermelho)}
+.status.on{color:var(--creme);border-color:rgba(61,220,120,.45)}
+.status.on .dot{background:#3ddc78;animation:pulsa 2s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(61,220,120,.6)}70%,100%{box-shadow:0 0 0 8px rgba(61,220,120,0)}}
+@media(prefers-reduced-motion:reduce){.status.on .dot{animation:none}}
+.cand .opcoes label{display:flex;align-items:center;gap:8px;margin:0;font:1rem var(--f-c);letter-spacing:0;text-transform:none;color:var(--creme);cursor:pointer}
+.cand .opcoes input{accent-color:var(--rosa)}
 .dados{margin-top:28px}
 .dados label,.cand label{display:block;margin:0 0 12px;font:600 .72rem var(--f-c);letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
 .in{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--linha);color:var(--creme);font:1rem var(--f-c);padding:9px 10px}
@@ -299,6 +308,26 @@ footer p{max-width:640px;margin:0 auto 8px}
   </div>
 </section>
 
+<section class="aba" id="feedback" hidden>
+  <h2>Feedback</h2>
+  <p class="sub">Gostou? Reclamou? Conte para a gente. Lemos tudo, até o que fingimos não ler.</p>
+  <div class="cand">
+    <label>Seu nome (opcional)<input class="in" id="fb-nome" maxlength="40" autocomplete="off"></label>
+    <p class="cat" style="margin:0 0 4px">Nota</p>
+    <div class="opcoes">
+      <label><input type="radio" name="nota" value="1"> 1 · Péssimo</label>
+      <label><input type="radio" name="nota" value="2"> 2 · Ruim</label>
+      <label><input type="radio" name="nota" value="3"> 3 · Ok</label>
+      <label><input type="radio" name="nota" value="4"> 4 · Bom</label>
+      <label><input type="radio" name="nota" value="5"> 5 · Ótimo</label>
+    </div>
+    <label>Sua mensagem<textarea class="in" id="fb-msg" maxlength="600" style="height:120px;resize:vertical"></textarea></label>
+    <input id="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+    <div class="acoes"><button class="btn" id="fb-enviar" type="button">Enviar feedback</button><a class="btn sec" href="#contato">Voltar</a></div>
+    <p class="aviso" id="fb-aviso"></p>
+  </div>
+</section>
+
 <section class="aba" id="vaga" hidden>
   <h2>Candidatura</h2>
   <p class="sub">Conte quem você é. Prometemos ler, pelo menos até a metade.</p>
@@ -398,6 +427,12 @@ footer p{max-width:640px;margin:0 auto 8px}
     <p>A Ringo’s Pizza, Inc. está contratando funcionários. Ligue para o número acima ou procure a gente no balcão.</p>
     <p style="margin-top:14px"><a class="btn" href="#vaga">Quero trabalhar aqui</a></p>
   </div>
+  <div class="caixa" style="max-width:640px;margin-top:18px">
+    <p class="cat">Feedback</p>
+    <h3>Conte como foi</h3>
+    <p>Elogio, crítica ou sugestão. A pizzaria agradece, mesmo quando finge que não se importa.</p>
+    <p style="margin-top:14px"><a class="btn sec" href="#feedback">Dar feedback</a></p>
+  </div>
 </section>
 </main>
 
@@ -411,6 +446,8 @@ footer p{max-width:640px;margin:0 auto 8px}
   <p>Este é um site fictício, de uso exclusivo para o servidor SSA-RP (State of San Andreas RP).</p>
 </footer>
 <div class="fita"></div>
+
+<div class="status" id="status" hidden role="status" aria-live="polite"><span class="dot"></span><span id="status-t"></span></div>
 
 <div class="ok" id="ok" role="dialog" aria-modal="true" hidden>
   <div class="ok-in"><h3 id="ok-t"></h3><p id="ok-p"></p><button class="btn" id="ok-b" type="button">Voltar ao início</button></div>
@@ -506,7 +543,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(e.target.name==='cr')crModo=e.target.value;if(['tipo','pag','cr'].includes(e.target.name))lista()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
-  if(a&&a.getAttribute('href')==='#'+(location.hash.slice(1)||'inicio')){sorteia();menu()}
+  if(a&&a.getAttribute('href')==='#'+rotaAtual()){sorteia();menu()}
   const c=e.target.closest('.chip');if(c){filtro=c.dataset.c;sorteia();menu();return}
   const l=e.target.closest('.lata');if(l){lataSel=lataSel===l.dataset.lata?null:l.dataset.lata;lataMsg='';menu();return}
   const ad=e.target.closest('[data-add]');
@@ -557,6 +594,19 @@ $('#enviar').onclick=async()=>{
   }catch(_){av.textContent='Não conseguimos enviar agora. Copie o pedido e ligue para 555-546-8762.'}
   b.disabled=false;
 };
+$('#fb-enviar').onclick=async()=>{
+  const av=$('#fb-aviso'),b=$('#fb-enviar');
+  const r=document.querySelector('input[name=nota]:checked');
+  if(!r){av.textContent='Sem nota? Nem elogio nem pancada. Escolha uma.';return}
+  if(val('#fb-msg').length<5){av.textContent='Feedback vazio é só um suspiro. Escreva alguma coisa.';return}
+  b.disabled=true;av.textContent='Enviando...';
+  try{
+    await envia({tipo:'feedback',nome:val('#fb-nome'),nota:Number(r.value),msg:val('#fb-msg'),hp:$('#fb-hp').value});
+    av.textContent='';$('#fb-nome').value='';$('#fb-msg').value='';r.checked=false;
+    confirmacao('Feedback enviado','Obrigado. A gente lê tudo, mesmo quando finge que não.');
+  }catch(_){av.textContent='Não conseguimos enviar agora. Tente de novo em instantes.'}
+  b.disabled=false;
+};
 $('#v-gerar').onclick=async()=>{
   const av=$('#v-aviso'),b=$('#v-gerar'),g=id=>val(id);
   if(g('#v-nome').length<2){av.textContent='Sem nome, sem emprego.';return}
@@ -589,19 +639,32 @@ Promise.all(Object.keys(FOTOS).map(k=>new Promise(r=>{const im=new Image();im.on
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sorteia();menu()}});
 addEventListener('pageshow',e=>{if(e.persisted){sorteia();menu()}});
 
-const ABAS=['inicio','cardapio','cardapio-img','pedido','franquias','contato','vaga','sobre'];
+const ABAS=['inicio','cardapio','cardapio-img','pedido','franquias','contato','vaga','feedback','sobre'];
+const rotaAtual=()=>{const h=location.hash.slice(1)||location.pathname.replace(/^\/|\/$/g,'');return ABAS.includes(h)?h:'inicio'};
 const BASE='Ringo’s Pizza, Inc. - Idlewood';
-const TITULOS={cardapio:'Cardápio','cardapio-img':'Cardápio completo',pedido:'Pedido',franquias:'Franquias',contato:'Contato',vaga:'Candidatura',sobre:'Sobre'};
-const PAI={vaga:'contato','cardapio-img':'cardapio'};
+const TITULOS={cardapio:'Cardápio','cardapio-img':'Cardápio completo',pedido:'Pedido',franquias:'Franquias',contato:'Contato',vaga:'Candidatura',feedback:'Feedback',sobre:'Sobre'};
+const PAI={vaga:'contato',feedback:'contato','cardapio-img':'cardapio'};
 $('#trilha').innerHTML=[...AVISOS,...AVISOS].map(a=>`<span>${a}</span>`).join('');
 function rota(){
-  const h=location.hash.slice(1),id=ABAS.includes(h)?h:'inicio';
+  const id=rotaAtual();
   document.querySelectorAll('.aba').forEach(s=>s.hidden=s.id!==id);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(PAI[id]||id)));
   document.title=TITULOS[id]?TITULOS[id]+' | '+BASE:BASE;
   window.scrollTo(0,0);
   sorteia();menu();
 }
+async function atualizaStatus(){
+  const el=$('#status');
+  try{
+    const r=await fetch('/api/status',{cache:'no-store'});
+    if(!r.ok)throw new Error('http '+r.status);
+    const d=await r.json();
+    el.hidden=false;el.classList.toggle('on',!!d.aberta);
+    $('#status-t').textContent=d.aberta?'Aberta agora':'Fechada agora';
+  }catch(_){el.hidden=true}
+}
+atualizaStatus();setInterval(atualizaStatus,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizaStatus()});
 addEventListener('hashchange',rota);
 menu();lista();rota();
 </script>
