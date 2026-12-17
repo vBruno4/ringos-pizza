@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/pagina.js": { "includeFiles": "index.html" }
+  },
+  "rewrites": [
+    {
+      "source": "/:aba(cardapio|pedido|franquias|contato|vaga|feedback|sobre)",
+      "destination": "/api/pagina?aba=:aba"
+    }
+  ]
+}

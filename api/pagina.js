@@ -6,8 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PAGINAS = {
-  'cardapio': ['Cardápio | Ringo’s Pizza, Inc.', 'Pizzas, combos e bebidas da Ringo’s Pizza. Calabresa a $45, combo a $67 e hambúrguer, só na vizinhança.'],
-  'cardapio-img': ['Cardápio completo | Ringo’s Pizza, Inc.', 'O cardápio da parede, em imagem: pizzas, batata, combo e bebidas, com os preços na cara.'],
+  'cardapio': ['Cardápio | Ringo’s Pizza, Inc.', 'Pizzas a $14, combos a partir de $20 e bebidas a $2 na Ringo’s Pizza. Hambúrguer, só na vizinhança.'],
   'pedido': ['Faça seu pedido | Ringo’s Pizza, Inc.', 'Monte seu pedido em um minuto e a gente avisa pelo celular quando ficar pronto. Perguntar antes não acelera nada.'],
   'franquias': ['Franquias | Ringo’s Pizza, Inc.', 'Já fomos uma rede. Hoje somos uma pizzaria. Conheça a história das franquias e a única que sobrou, em Idlewood.'],
   'contato': ['Contato | Ringo’s Pizza, Inc.', 'Ligue 555-546-8762, mande seu feedback ou candidate-se a uma vaga na pizzaria da Washington St., 454, em Idlewood.'],

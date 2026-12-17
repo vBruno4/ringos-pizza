@@ -16,19 +16,20 @@ const CANAIS = {
 
 // Mantenha igual ao cardápio do site (nome exato e preço).
 const CARDAPIO = {
-  'Calabresa': 45,
-  'Margherita': 47,
-  'Quatro Queijos': 38,
-  'Frango com Bacon': 44,
-  'Batatas Fritas': 14,
-  'Combo Ringo\u2019s': 67,
-  'Refrigerante Soda': 3,
-  'Refrigerante Sprunk': 3,
-  'Refrigerante eCola': 3,
-  'Refrigerante Orang-O-Tang': 3,
-  'Cerveja Gelada': 4,
-  '\u00c1gua Mineral': 3,
-  'Suco Natural': 6,
+  'Calabresa': 14,
+  'Margherita': 14,
+  'Quatro Queijos': 14,
+  'Frango com Bacon': 14,
+  'Batatas Fritas': 5,
+  'Combo': 20,
+  'Combo Ringo\u2019s': 25,
+  'Refrigerante Soda': 2,
+  'Refrigerante Sprunk': 2,
+  'Refrigerante eCola': 2,
+  'Refrigerante Orang-O-Tang': 2,
+  'Cerveja Gelada': 2,
+  '\u00c1gua Mineral': 2,
+  'Suco Natural': 2,
 };
 
 const limpa = (v, max) =>
@@ -64,7 +65,7 @@ function montaPedido(b) {
       return { erro: 'itens' };
     }
     total += CARDAPIO[n] * q;
-    if (n === 'Combo Ringo\u2019s') combos += q;
+    if (n === 'Combo' || n === 'Combo Ringo\u2019s') combos += q;
     linhas.push(`${q}x ${n} \u2014 ${dinheiro(CARDAPIO[n] * q)}`);
   }
 
