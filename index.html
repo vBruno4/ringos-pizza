@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo{position:relative;background:var(--logo) center/cover no-repeat;border-radius:50%;flex-shrink:0}
 .logo::after{content:'';position:absolute;inset:0;background:var(--palavra) center/100% 100% no-repeat;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.7));pointer-events:none}
 .logo-s{width:62px;height:62px}
-.logo-g{width:clamp(130px,30vw,200px);aspect-ratio:1;margin:0 auto 20px;box-shadow:0 0 0 3px var(--amarelo),0 0 44px rgba(255,10,154,.35)}
+.logo-g{width:clamp(92px,15vw,128px);aspect-ratio:1;margin:0 auto 12px;box-shadow:0 0 0 3px var(--amarelo),0 0 44px rgba(255,10,154,.35)}
 .fita{height:6px;background:linear-gradient(90deg,var(--rosa) 0 25%,var(--amarelo) 0 50%,var(--azul) 0 75%,var(--vermelho) 0)}
 
 /* topo */
@@ -57,12 +57,14 @@ h2{font-size:clamp(2.2rem,7vw,3.4rem);letter-spacing:2px;margin-bottom:6px}
 .aba>h2::before{content:'★ ';color:var(--rosa)}
 
 /* inicio */
-.heroi{position:relative;text-align:center;padding:56px 18px;margin-bottom:30px;border:1px solid var(--linha);background:linear-gradient(180deg,rgba(255,10,154,.16),transparent 60%),var(--painel)}
+.heroi{position:relative;text-align:center;padding:28px 18px 30px;margin-bottom:26px;border:1px solid var(--linha);background:linear-gradient(180deg,rgba(255,10,154,.16),transparent 60%),var(--painel)}
 .heroi::before{content:'';position:absolute;inset:8px;border:1px solid var(--amarelo);opacity:.55;pointer-events:none}
 .faixa{display:inline-block;font:italic 700 .95rem var(--f-s);color:var(--amarelo);letter-spacing:2px;margin-bottom:14px}
-h1{font-size:clamp(3.2rem,12vw,7rem);letter-spacing:3px}
+h1{font-size:clamp(2.3rem,8vw,4.6rem);letter-spacing:3px}
 h1 span{color:var(--rosa)}
-.heroi p{max-width:560px;margin:16px auto 26px;color:var(--suave)}
+.heroi p{max-width:560px;margin:18px auto 0;color:var(--suave)}
+.heroi-acoes{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.grande{padding:12px 34px;font-size:1.5rem}
 .btn{display:inline-block;color:var(--bg);background:var(--rosa);border:1px solid var(--rosa);padding:10px 26px;font:1.25rem var(--f-t);letter-spacing:2px;text-transform:uppercase}
 .btn:hover{background:transparent;color:var(--creme)}
 .btn.sec{background:transparent;border-color:var(--amarelo);color:var(--amarelo)}
@@ -159,6 +161,8 @@ h3.t{font:1.9rem var(--f-t);letter-spacing:2px;margin:34px 0 14px}
 @media(prefers-reduced-motion:reduce){.status.on .dot{animation:none}}
 .cand .opcoes label{display:flex;align-items:center;gap:8px;margin:0;font:1rem var(--f-c);letter-spacing:0;text-transform:none;color:var(--creme);cursor:pointer}
 .cand .opcoes input{accent-color:var(--rosa)}
+.cta-topo{padding:6px 18px;font-size:1.15rem;white-space:nowrap;flex-shrink:0}
+body[data-aba=pedido] .cta-topo{display:none}
 .dados{margin-top:28px}
 .dados label,.cand label{display:block;margin:0 0 12px;font:600 .72rem var(--f-c);letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
 .in{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--linha);color:var(--creme);font:1rem var(--f-c);padding:9px 10px}
@@ -223,7 +227,7 @@ footer{margin-top:40px;border-top:1px solid var(--linha);text-align:center;paddi
 footer .est{font:1.6rem var(--f-t);letter-spacing:3px;color:var(--amarelo);margin-bottom:8px}
 footer p{max-width:640px;margin:0 auto 8px}
 
-@media(max-width:760px){.tres,.grade,.pedido{grid-template-columns:1fr}.topo-in{flex-wrap:wrap;gap:6px}nav{margin-left:0;width:100%}.resumo{position:static}}
+@media(max-width:760px){.tres,.grade,.pedido{grid-template-columns:1fr}.topo-in{flex-wrap:wrap;gap:6px}nav{margin-left:0;width:100%;order:3}.cta-topo{order:2;margin-left:auto}.resumo{position:static}}
 </style>
 </head>
 <body>
@@ -236,6 +240,7 @@ footer p{max-width:640px;margin:0 auto 8px}
       <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#pedido">Pedido</a><a href="#franquias">Franquias</a>
       <a href="#contato">Contato</a><a href="#sobre">Sobre</a>
     </nav>
+    <a class="btn cta-topo" href="#pedido">Fazer pedido</a>
   </div>
 </header>
 
@@ -245,8 +250,8 @@ footer p{max-width:640px;margin:0 auto 8px}
     
     <div class="logo logo-g" role="img" aria-label="Ringo’s Pizza"></div>
     <h1>Pizza de verdade.<br><span>Sem frescura.</span></h1>
+    <div class="heroi-acoes"><a class="btn grande" href="#pedido">Montar pedido</a> <a class="btn sec grande" href="#cardapio">Ver cardápio</a></div>
     <p>Pedidos pelo celular. Retirada no balcão ou entrega, sem perguntas e sem julgamentos. A pizza não resolve seus problemas, mas é a única coisa por aqui que chega quente.</p>
-    <a class="btn" href="#pedido">Montar pedido</a> <a class="btn sec" href="#cardapio">Ver cardápio</a>
   </div>
   <h3 class="t">Bom saber</h3>
   <div class="infos">
@@ -644,6 +649,7 @@ function rota(){
   const id=rotaAtual();
   document.querySelectorAll('.aba').forEach(s=>s.hidden=s.id!==id);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(PAI[id]||id)));
+  document.body.dataset.aba=id;
   document.title=TITULOS[id]?TITULOS[id]+' | '+BASE:BASE;
   window.scrollTo(0,0);
   sorteia();menu();
